@@ -3,6 +3,7 @@ import 'package:app_project/widgets/social_button.dart';
 import 'package:app_project/authentification/auth_functions.dart';
 import 'package:app_project/widgets/snackbarWidgets.dart';
 import 'package:app_project/widgets/passwordWidget.dart';
+import 'package:app_project/navigation/app_paths.dart';
 
 class LogInPage extends StatefulWidget {
   const LogInPage({super.key});
@@ -152,7 +153,7 @@ class _LogInPageState extends State<LogInPage> {
 
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: const [
+              children: [
                 Text(
                   "Don't have an account?",
                   style: TextStyle(
@@ -162,14 +163,19 @@ class _LogInPageState extends State<LogInPage> {
                   ),
                 ),
                 SizedBox(width: 4),
-                Text(
-                  "Sign Up",
-                  style: TextStyle(
-                    color: Color(0xFF54408C),
-                    fontWeight: FontWeight.w500,
-                    fontSize: 16,
-                  ),
-                ),
+                GestureDetector(
+                onTap: () {
+                Navigator.pushNamed(context, AppPaths.signUp); 
+               },
+              child: Text(
+               "Sign Up",
+              style: TextStyle(
+              color: Color(0xFF54408C),
+             fontWeight: FontWeight.w500,
+             fontSize: 16,
+            ),
+          ),
+        ),
               ],
             ),
 

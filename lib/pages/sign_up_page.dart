@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:app_project/authentification/auth_functions.dart';
 import 'package:app_project/widgets/passwordWidget.dart';
+import 'package:app_project/navigation/app_paths.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -143,7 +144,7 @@ class _SignUpPageState extends State<SignUpPage> {
             Padding(
               padding: const EdgeInsets.only(left: 76.0),
               child: Row(
-                children: const [
+                children:  [
                   Text(
                     "Have an account?",
                     style: TextStyle(
@@ -152,13 +153,19 @@ class _SignUpPageState extends State<SignUpPage> {
                         fontSize: 16),
                   ),
                   SizedBox(width: 4),
-                  Text(
-                    "Sign In",
-                    style: TextStyle(
-                        color: Color(0xFF54408C),
-                        fontWeight: FontWeight.w500,
-                        fontSize: 16),
-                  )
+                  GestureDetector(
+                  onTap: () {
+                  Navigator.pushNamed(context, AppPaths.login); //    navigation vers login
+                  },
+                  child: Text(
+                   "Sign In",
+                  style: TextStyle(
+                  color: Color(0xFF54408C),
+                  fontWeight: FontWeight.w500,
+                  fontSize: 16,
+                ),
+                ),
+                ),
                 ],
               ),
             ),
