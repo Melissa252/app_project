@@ -20,16 +20,36 @@ class SignUpPage  extends StatelessWidget {
           SizedBox(height: 4),
 
           Column(children: [
-           Text('Welcome Back👋' , style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold,),),
+           Padding(
+             padding: const EdgeInsets.only(right: 245.0),
+             child: Text('Sign Up' , style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold,),),
+           ),
+
+           SizedBox(height: 4),
 
            Padding(
              padding: const EdgeInsets.only(right: 80.0),
-             child: Text('Sign to your account', style: TextStyle(color: Colors.grey, fontSize: 18),),
+             child: Text('Create account and choose favorite menu', style: TextStyle(color: Colors.grey, fontSize: 14, fontWeight: FontWeight.w400),),
            ),
           ],),
         
-        SizedBox(height: 20),
+        SizedBox(height: 24),
 
+        Text('Name', style: TextStyle(fontFamily: 'Roboto', fontWeight: FontWeight.w500),),
+       
+        TextField(
+          decoration: InputDecoration(
+           labelText: "Your name",
+           labelStyle: TextStyle(color: Colors.grey),
+           border: OutlineInputBorder(
+           borderRadius: BorderRadius.circular(4),
+           borderSide: BorderSide.none,
+          ),
+           filled: true,
+           fillColor: const Color.fromARGB(179, 243, 243, 243),
+        ),
+        ),
+       
         Text('Email', style: TextStyle(fontFamily: 'Roboto', fontWeight: FontWeight.w500),),
        
         TextField(
@@ -44,7 +64,7 @@ class SignUpPage  extends StatelessWidget {
            fillColor: const Color.fromARGB(179, 243, 243, 243),
         ),
         ),
-       
+
         Text('Password', style: TextStyle(fontFamily: 'Roboto', fontWeight: FontWeight.w500),),
        
         TextField(
@@ -59,12 +79,8 @@ class SignUpPage  extends StatelessWidget {
            fillColor: const Color.fromARGB(179, 243, 243, 243),
         ),
         ),
-        
-        SizedBox(height: 24),
 
-        Text('Forgot Password?', style: TextStyle(fontFamily: 'Roboto', fontWeight: FontWeight.w600 , color: const Color(0xFF54408C)),),
-       
-         SizedBox(height: 20),
+         SizedBox(height: 24),
 
         ElevatedButton(
          onPressed: (){},
@@ -79,49 +95,38 @@ class SignUpPage  extends StatelessWidget {
          padding: EdgeInsets.symmetric(horizontal: 154),
          ),
        
-         child: Text('Login', style: TextStyle(fontFamily: 'Roboto', fontWeight: FontWeight.w700, fontSize: 16)),
+         child: Text('Register', style: TextStyle(fontFamily: 'Roboto', fontWeight: FontWeight.w700, fontSize: 14)),
         ),
        
         SizedBox(height: 20),
 
-        Row(children: [
-         Text("Don't have an account?", style: TextStyle(color: Colors.grey,fontWeight: FontWeight.w500, fontSize:16 ),),
-         
-         SizedBox(width:4),
+        Padding(
+          padding: const EdgeInsets.only(left: 76.0),
+          child: Row(children: [
+           Text("Have an account?", style: TextStyle(color: Colors.grey,fontWeight: FontWeight.w500, fontSize:16 ),),
+           
+           SizedBox(width:4),
+                 
+           Text("Sign In", style: TextStyle(color: const Color(0xFF54408C),fontWeight: FontWeight.w500, fontSize:16 ),)
+          ],),
+        ),
        
-         Text("Sign Up", style: TextStyle(color: const Color(0xFF54408C),fontWeight: FontWeight.w500, fontSize:16 ),)
-        ],),
-       
-        SizedBox(height: 28),
+        SizedBox(height: 194),
 
-        Row(children: [
-        Expanded(
-        child: Divider(
-          color: const Color.fromARGB(255, 190, 190, 190),
-          thickness: 1,
-          endIndent: 10,
-        ),
-           ),
-       Text(
-        "Or with",
-        style: TextStyle(
-           color: Colors.grey,
-           fontSize: 14,
-           fontWeight: FontWeight.w400,
-        ),
-           ),
-       Expanded(
-        child: Divider(
-          color: const Color.fromARGB(255, 190, 190, 190),
-          thickness: 1,
-          indent: 10, 
-        ),
-           ),
-      ],),
-          
-      SizedBox(height: 20),
-    ],),
-    )
+        Padding(
+          padding: const EdgeInsets.only(left: 52.0),
+          child: Column(children: [
+           Text("By clicking Register, you agree to our", style: TextStyle(color: Colors.grey
+           ,fontWeight: FontWeight.w500, fontSize:14 ),),
+           
+           Text("Terms,Data Policy.", style: TextStyle(color: const Color(0xFF54408C),fontWeight: FontWeight.w500, fontSize:15 ),)
+          ],),
+        )
+        
+       ],),
+     )
     );
   }
 }
+
+

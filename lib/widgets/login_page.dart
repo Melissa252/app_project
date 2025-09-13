@@ -140,4 +140,3 @@ class LogInPage  extends StatelessWidget {
     );
   }
 }
-
