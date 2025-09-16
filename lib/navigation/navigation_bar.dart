@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:app_project/pages/wishlist_page.dart';
 
 class NavigationBarWidget extends StatefulWidget {
   const NavigationBarWidget({super.key});
@@ -16,17 +17,28 @@ class _NavigationBarWidgetState extends State<NavigationBarWidget> {
       currentIndex: _selectedIndex,
       onTap: (index) {
         setState(() {
-          _selectedIndex = index; // met à jour l'item sélectionné
+          _selectedIndex = index;
         });
+
+        
+        if (index == 1) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const WishlistPage(),
+            ),
+          );
+        }
       },
-      selectedItemColor: Colors.white,
+      selectedItemColor: const Color(0xFF54408C),
       unselectedItemColor: Colors.grey,
-      backgroundColor: Colors.black,
+      backgroundColor: Colors.white,
       type: BottomNavigationBarType.fixed,
-      items: [
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-        BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
-        BottomNavigationBarItem(icon: Icon(Icons.account_circle_outlined), label: 'Profile'),
+      items: const [
+        BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: 'Home'),
+        BottomNavigationBarItem(icon: Icon(Icons.bookmark), label: 'Wishlist'),
+        BottomNavigationBarItem(icon: Icon(Icons.article_rounded), label: 'Category'),
+        BottomNavigationBarItem(icon: Icon(Icons.person_rounded), label: 'Profile'),
       ],
     );
   }

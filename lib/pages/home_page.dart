@@ -1,6 +1,9 @@
+//import 'dart:ffi';
+import 'package:app_project/navigation/navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:app_project/functions/fetch_functions.dart';
 import 'package:app_project/pages/see_all_books.dart';
+import 'package:app_project/widgets/booksWidget.dart'; 
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -116,76 +119,11 @@ class HomePage extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
 
+          const SizedBox(height: 16),
+          BooksList(),
 
-            SizedBox(
-              height: 220,
-              child: FutureBuilder<List<Map<String, dynamic>>>(
-                future: fetchBooks(),
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-                  if (snapshot.hasError) {
-                    return Center(child: Text('Error: ${snapshot.error}'));
-                  }
-                  if (snapshot.hasData) {
-                   print(snapshot.data);
-                  }
-
-                  final books = snapshot.data ?? [];
-
-                  return ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: books.length,
-                    itemBuilder: (context, index) {
-                      final book = books[index];
-                      return Container(
-                        width: 136,
-                        margin: const EdgeInsets.only(right: 12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Image.network(
-                              book['cover_url'],
-                              height: 155,
-                              fit: BoxFit.cover,
-                            ),
-                            const SizedBox(height: 8),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 8.0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    book['title'],
-                                    style: const TextStyle(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 14),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    "\$${book['price']}",
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 12,
-                                      color: Color(0xFF54408C),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )
-                          ],
-                        ),
-                      );
-                    },
-                  );
-                },
-              ),
-            ),
-
-  SizedBox(height: 16),
+          //SizedBox(height: 16),
 
    Row(
           children: const [
@@ -210,9 +148,10 @@ class HomePage extends StatelessWidget {
             ),
           ],
         ),
-            const SizedBox(height: 16),
 
-   SizedBox(
+        const SizedBox(height: 8),
+
+            SizedBox(
               height: 160,
               child: FutureBuilder<List<Map<String, dynamic>>>(
                 future: fetchLogos(),
@@ -246,7 +185,6 @@ class HomePage extends StatelessWidget {
                               height: 90,
                               fit: BoxFit.contain,
                             ),
-                            const SizedBox(height: 8),
                           ],
                         ),
                       );
@@ -257,6 +195,8 @@ class HomePage extends StatelessWidget {
            ),
         ],),
       ),
+      bottomNavigationBar:NavigationBarWidget() ,
     );
   }
 }
+
