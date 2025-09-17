@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:app_project/functions/riverpod/wishlist_provider.dart';
+import 'package:app_project/pages/search_page.dart';
 
 class SeeAllBooks extends ConsumerStatefulWidget {
   const SeeAllBooks({super.key});
@@ -56,11 +57,16 @@ class _SeeAllBooksState extends ConsumerState<SeeAllBooks> {
           Padding(
             padding: const EdgeInsets.only(right: 8.0),
             child: IconButton(
-              icon: const Icon(Icons.search, color: Colors.black),
-              iconSize: 28,
-              onPressed: () {},
-            ),
-          ),
+          icon: const Icon(Icons.search, color: Colors.black),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const SearchPage()),
+            );
+          },
+          iconSize: 28,
+        ),
+        ),
         ],
       ),
       body: isLoading

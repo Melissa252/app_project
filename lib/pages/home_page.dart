@@ -4,6 +4,7 @@ import 'package:app_project/functions/fetch_functions.dart';
 import 'package:app_project/pages/see_all_books.dart';
 import 'package:app_project/widgets/booksWidget.dart'; 
 import 'package:app_project/pages/see_all_vendors.dart';
+import 'package:app_project/pages/search_page.dart';
 
 
 class HomePage extends StatelessWidget {
@@ -15,7 +16,12 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.search, color: Colors.black),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const SearchPage()),
+            );
+          },
           iconSize: 28,
         ),
         title: const Text(
