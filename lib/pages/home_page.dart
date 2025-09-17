@@ -1,9 +1,10 @@
-//import 'dart:ffi';
 import 'package:app_project/navigation/navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:app_project/functions/fetch_functions.dart';
 import 'package:app_project/pages/see_all_books.dart';
 import 'package:app_project/widgets/booksWidget.dart'; 
+import 'package:app_project/pages/see_all_vendors.dart';
+
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -126,7 +127,7 @@ class HomePage extends StatelessWidget {
           //SizedBox(height: 16),
 
    Row(
-          children: const [
+          children:[
               Text(
                   'Top of Week',
                   style: TextStyle(
@@ -137,7 +138,14 @@ class HomePage extends StatelessWidget {
                 Spacer(),
                 Padding(
                   padding: EdgeInsets.only(right: 12.0),
-                  child: Text(
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => SeeAllVendors()),
+                      );
+                    },
+                  child:Text(
                     'See all',
                     style: TextStyle(
                       fontSize: 14,
@@ -145,6 +153,7 @@ class HomePage extends StatelessWidget {
                       color: Color(0xFF54408C),
                 ),
               ),
+             )
             ),
           ],
         ),

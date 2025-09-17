@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:app_project/functions/riverpod/wishlist_provider.dart';
 
-class SeeAllBooks extends StatefulWidget {
+class SeeAllBooks extends ConsumerStatefulWidget {
   const SeeAllBooks({super.key});
 
   @override
-  State<SeeAllBooks> createState() => _SeeAllBooksState();
+  ConsumerState<SeeAllBooks> createState() => _SeeAllBooksState();
 }
 
-class _SeeAllBooksState extends State<SeeAllBooks> {
+class _SeeAllBooksState extends ConsumerState<SeeAllBooks> {
   final supabase = Supabase.instance.client;
   List<Map<String, dynamic>> books = [];
   bool isLoading = true;
@@ -27,24 +29,17 @@ class _SeeAllBooksState extends State<SeeAllBooks> {
         isLoading = false;
       });
     } catch (e) {
-      print("Erreur récupération livres : $e");
+      print("Error : $e");
       setState(() {
         isLoading = false;
       });
     }
   }
 
-  void toggleLike(int index) async {
-    final current = books[index]["isLiked"] ?? false;
-
-    setState(() {
-      books[index]["isLiked"] = !current;
-    });
-
-  }
-
   @override
   Widget build(BuildContext context) {
+    final wishlist = ref.watch(wishlistProvider);
+
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -61,10 +56,7 @@ class _SeeAllBooksState extends State<SeeAllBooks> {
           Padding(
             padding: const EdgeInsets.only(right: 8.0),
             child: IconButton(
-              icon: const Icon(
-                Icons.search,
-                color: Colors.black,
-              ),
+              icon: const Icon(Icons.search, color: Colors.black),
               iconSize: 28,
               onPressed: () {},
             ),
@@ -76,19 +68,20 @@ class _SeeAllBooksState extends State<SeeAllBooks> {
           : Column(
               children: [
                 const SizedBox(height: 10),
+                   const Text(
+                    'Our Books',
+                    style: TextStyle(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 16,
+                        color: Colors.grey),
+                  ),
+                
                 const Text(
-                  'Our Books',
-                  style: TextStyle(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 16,
-                      color: Colors.grey),
-                ),
-                const Text(
-                  'Books',
+                  'Recents',
                   style: TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 24,
-                      color: Color(0xFF54408C)),
+                      color: const Color(0xFF54408C)),
                 ),
                 const SizedBox(height: 10),
                 Expanded(
@@ -96,6 +89,8 @@ class _SeeAllBooksState extends State<SeeAllBooks> {
                     itemCount: books.length,
                     itemBuilder: (context, index) {
                       final book = books[index];
+                      final isInWishlist = wishlist.contains(book["id"]);
+
                       return Card(
                         elevation: 2,
                         margin: const EdgeInsets.symmetric(
@@ -113,35 +108,49 @@ class _SeeAllBooksState extends State<SeeAllBooks> {
                                 )
                               : const Icon(Icons.book, size: 40),
                           title: Text(
-                            book["title"] ?? "Sans titre",
+                            book["title"] ?? "No title",
                             style: const TextStyle(
                                 fontWeight: FontWeight.w600, fontSize: 16),
                           ),
                           subtitle: Text(
                             "\$${book["price"] ?? "0"}",
                             style: const TextStyle(
-                                fontWeight: FontWeight.w500,
+                                fontWeight: FontWeight.w600,
                                 fontSize: 14,
-                                color: Colors.grey),
+                                color: const Color(0xFF54408C)),
                           ),
                           trailing: IconButton(
                             icon: Icon(
-                              (book["isLiked"] ?? false)
+                              isInWishlist
                                   ? Icons.favorite
                                   : Icons.favorite_border,
-                              color: (book["isLiked"] ?? false)
-                                  ? Colors.red
+                              color: isInWishlist
+                                  ? const Color(0xFF54408C)
                                   : Colors.grey,
                             ),
-                            onPressed: () => toggleLike(index),
-                          ),
-                        ),
-                      );
-                    },
+                            onPressed: () {
+                              final wishlistNotifier =
+                                  ref.read(wishlistProvider.notifier);
+
+                              if (isInWishlist) {
+                                wishlistNotifier.state = {
+                                  ...wishlist
+                                }..remove(book["id"]);
+                              } else {
+                                wishlistNotifier.state = {
+                                  ...wishlist,
+                                  book["id"]
+                            };
+                         }
+                       },
+                    ),
                   ),
-                ),
-              ],
+               );
+             },
             ),
+          ),
+       ],
+     ),
     );
   }
 }
