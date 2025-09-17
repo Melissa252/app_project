@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:app_project/functions/fetch_functions.dart';
 import 'package:app_project/functions/riverpod/wishlist_provider.dart';
+import 'package:app_project/navigation/navigation_bar.dart';
 
 class WishlistPage extends ConsumerWidget {
   const WishlistPage({super.key});
@@ -63,6 +64,7 @@ class WishlistPage extends ConsumerWidget {
           );
         },
       ),
+      bottomNavigationBar:NavigationBarWidget() ,
     );
   }
 }

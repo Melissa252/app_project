@@ -1,3 +1,4 @@
+import 'package:app_project/pages/home_page.dart';
 import 'package:app_project/pages/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:app_project/pages/wishlist_page.dart';
@@ -10,7 +11,7 @@ class NavigationBarWidget extends StatefulWidget {
 }
 
 class _NavigationBarWidgetState extends State<NavigationBarWidget> {
-  int _selectedIndex = 0;
+  int _selectedIndex=0 ;
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +22,14 @@ class _NavigationBarWidgetState extends State<NavigationBarWidget> {
           _selectedIndex = index;
         });
 
+         if (index == 0) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const HomePage(),
+            ),
+          );
+        }
         
         if (index == 1) {
           Navigator.push(
@@ -30,7 +39,7 @@ class _NavigationBarWidgetState extends State<NavigationBarWidget> {
             ),
           );
         }
-        if (index == 2) {
+        if (index == 3) {
           Navigator.push(
             context,
             MaterialPageRoute(
