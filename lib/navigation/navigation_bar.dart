@@ -1,3 +1,4 @@
+import 'package:app_project/pages/category_page.dart';
 import 'package:app_project/pages/home_page.dart';
 import 'package:app_project/pages/profile.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +37,14 @@ class _NavigationBarWidgetState extends State<NavigationBarWidget> {
             context,
             MaterialPageRoute(
               builder: (context) => const WishlistPage(),
+            ),
+          );
+        }
+        if (index == 2) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const CategoryPage(),
             ),
           );
         }

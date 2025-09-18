@@ -5,6 +5,14 @@ class AddressPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+     appBar: AppBar(
+      title: Text('Location'),
+      centerTitle: true,
+    ),
+    body: Column(children: [
+     Image.asset('assets/images/localisation.png')
+  ],),
+  );
   }
 }
