@@ -7,12 +7,9 @@ class AddressPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
      appBar: AppBar(
-      title: Text('Location'),
-      centerTitle: true,
+      title: const Text("Location",style: TextStyle(color:const Color(0xFF54408C),fontWeight: FontWeight.w700,fontSize:22),), centerTitle: true,
     ),
-    body: Column(children: [
-     Image.asset('assets/images/localisation.png')
-  ],),
+    body: const Center(child: Text("No Address available",style: TextStyle(color:Colors.grey,fontWeight: FontWeight.w400,fontSize:18),)),
   );
   }
 }
