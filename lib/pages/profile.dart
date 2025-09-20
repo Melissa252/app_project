@@ -4,12 +4,62 @@ import 'package:app_project/pages/help_page.dart';
 import 'package:app_project/pages/wishlist_page.dart';
 import 'package:flutter/material.dart';
 import 'package:app_project/navigation/navigation_bar.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:app_project/pages/login_page.dart';
 
 class Profile extends StatelessWidget {
   const Profile({super.key});
 
+  
+  Future<void> _logout(BuildContext context) async {
+    final supabase = Supabase.instance.client;
+
+    await supabase.auth.signOut();
+
+
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const LogInPage()),
+      (route) => false,
+    );
+  }
+
+  
+  void _showLogoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text("Confirm Logout"),
+        content: const Text("Are you sure you want to log out?"),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text("Cancel"),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.of(ctx).pop();
+              await _logout(context);
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Color(0xFF54408C),
+              foregroundColor: Colors.white,
+            ),
+            child: const Text("Logout"),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final user = Supabase.instance.client.auth.currentUser;
+
+    final displayName = user?.userMetadata?['display_name'] ?? "Melissa";
+    final email = user?.email ?? "No Email";
+    final phone = user?.phone ?? "No Phone";
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -21,7 +71,9 @@ class Profile extends StatelessWidget {
       ),
       body: Column(
         children: [
-          SizedBox(height:16),
+          const SizedBox(height: 16),
+
+          
           Container(
             padding: const EdgeInsets.all(16),
             decoration: const BoxDecoration(
@@ -33,30 +85,39 @@ class Profile extends StatelessWidget {
             child: Row(
               children: [
                 const CircleAvatar(
-                  radius: 30,
-                  backgroundImage: AssetImage("assets/images/vendor1.png"),
+                  radius:22,
+                  backgroundColor: Colors.black,
+                  child: Icon(Icons.person, color: Colors.white,size: 22,),
                 ),
                 const SizedBox(width: 16),
 
-                
-                const Expanded(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("John Doe",
-                          style: TextStyle(
-                              fontWeight: FontWeight.w700, fontSize: 18)),
-                      SizedBox(height: 4),
                       Text(
-                        "(+1) 234 567 890",
-                        style: TextStyle(color: Colors.grey, fontSize: 14),
+                        displayName,
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w700, fontSize: 18),
+                      ),
+                     // const SizedBox(height: 4),
+                      Text(
+                        phone,
+                        style:
+                            const TextStyle(color: Colors.grey, fontSize: 14),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        email,
+                        style:
+                            const TextStyle(color: Colors.grey, fontSize: 14),
                       ),
                     ],
                   ),
                 ),
 
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () => _showLogoutDialog(context),
                   child: const Text(
                     "Logout",
                     style: TextStyle(color: Colors.red, fontSize: 16),
@@ -66,25 +127,31 @@ class Profile extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height:20),
+          const SizedBox(height: 20),
+
+          
           Expanded(
             child: ListView(
-              children:  [
+              children: [
                 ProfileMenuItem(
-                    icon: Icons.person, text: "My Account",
-                    onTap: () {
+                  icon: Icons.person,
+                  text: "My Account",
+                  onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const MyAccountPage()),
+                      MaterialPageRoute(
+                          builder: (context) => const MyAccountPage()),
                     );
                   },
                 ),
                 ProfileMenuItem(
-                    icon: Icons.location_on, text: "Address",
-                    onTap: () {
+                  icon: Icons.location_on,
+                  text: "Address",
+                  onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const AddressPage()),
+                      MaterialPageRoute(
+                          builder: (context) => const AddressPage()),
                     );
                   },
                 ),
@@ -94,16 +161,19 @@ class Profile extends StatelessWidget {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const WishlistPage()),
+                      MaterialPageRoute(
+                          builder: (context) => const WishlistPage()),
                     );
                   },
                 ),
                 ProfileMenuItem(
-                    icon: Icons.help_outline, text: "Help Center",
-                    onTap: () {
+                  icon: Icons.help_outline,
+                  text: "Help Center",
+                  onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const HelpPage()),
+                      MaterialPageRoute(
+                          builder: (context) => const HelpPage()),
                     );
                   },
                 ),
@@ -113,7 +183,7 @@ class Profile extends StatelessWidget {
         ],
       ),
 
-      bottomNavigationBar: NavigationBarWidget()
+      bottomNavigationBar: const NavigationBarWidget(),
     );
   }
 }
@@ -136,7 +206,10 @@ class ProfileMenuItem extends StatelessWidget {
       leading: CircleAvatar(
         radius: 20,
         backgroundColor: Colors.white,
-        child: Icon(icon, color: const Color(0xFF54408C),),
+        child: Icon(
+          icon,
+          color: Color(0xFF54408C),
+        ),
       ),
       title: Text(
         text,
@@ -148,4 +221,3 @@ class ProfileMenuItem extends StatelessWidget {
     );
   }
 }
-
